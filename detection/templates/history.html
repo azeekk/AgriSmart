@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>Your checks</h1>
+{% for d in items %}<div class="card"><img src="{{ d.image.url }}" alt="Leaf" width="160">
+<p><strong>{% if d.disease %}{{ d.disease }}{% else %}{{ d.predicted_class }}{% endif %}</strong> ({{ d.confidence|floatformat:0 }}%)</p>
+<p class="muted">{{ d.created_at|date:"d M Y, H:i" }}</p></div>
+{% empty %}<p>No checks yet. <a href="{% url 'home' %}">Check a leaf</a>.</p>{% endfor %}
+{% endblock %}

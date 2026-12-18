@@ -1,0 +1,6 @@
+Django>=5,<6
+tensorflow
+pillow
+scikit-learn
+matplotlib
+# for MySQL later: mysqlclient

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h1>Check a leaf</h1>
+<p>Upload a clear photo of one leaf in good light.</p>
+<form class="card" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn">Check leaf</button></form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if result %}<div class="card"><img src="{{ result.image.url }}" alt="Uploaded leaf">
+{% if result.sure %}<h2>{% if result.disease %}{{ result.disease }}{% else %}{{ result.predicted_class }}{% endif %}</h2>
+<p>Model confidence: {{ result.confidence|floatformat:1 }}%.</p>
+{% if result.disease %}<h3>Symptoms</h3><p>{{ result.disease.symptoms }}</p><h3>General guidance</h3><p>{{ result.disease.management_guidance }}</p>{% endif %}
+<p class="muted">This is an automated prediction. Confirm it with a local agriculture officer before treating your crop.</p>
+{% else %}<h2>Not sure</h2><p>Try a sharper photo of a single leaf in good light.</p>{% endif %}</div>{% endif %}
+{% endblock %}
